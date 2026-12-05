@@ -1,0 +1,15 @@
+{
+  "storage_state_path": "storage_state.json",
+  "automation_state_path": "automation_state.json",
+  "metrics_csv_path": "metrics_history.csv",
+  "metrics_json_path": "metrics_history.json",
+  "resume_path": "",
+  "max_resume_size_mb": 2.0,
+  "headline_interval_min_days": 2,
+  "headline_interval_max_days": 3,
+  "resume_interval_min_days": 7,
+  "resume_interval_max_days": 10,
+  "weekly_summary_interval_days": 7,
+  "enable_recommended_jobs_browse": true,
+  "enable_recruiter_inbox_check": true
+}

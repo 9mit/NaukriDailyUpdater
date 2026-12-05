@@ -1,0 +1,47 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Caches and temporary files
+.pytest_cache/
+*.log
+
+# Sensitive credentials and session states
+secret_state.txt
+*state*.txt
+*.txt
+storage_state.json
+automation_state.json
+
+# Runtime telemetry, snapshots, configs, and debug dumps
+config.json
+metrics_history.csv
+metrics_history.json
+profile_snapshot.json
+audit_report.md
+error_screenshot.png
+error_page.html
+target_jds/*.txt
+
+# Exception: Keep templates and requirements tracked in git
+!requirements.txt
+!config.example.json
+!.env.example
+
+# Environment files
+.env
+.env.*
+*.env
+!.env.example
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,67 @@
+name: Daily Naukri Profile Update
+
+on:
+  schedule:
+    # 3:37 AM UTC = 9:07 AM IST (Off-peak odd-minute schedule to avoid GitHub Actions queue spikes & recruiter boost)
+    - cron: '37 3 * * *'
+  workflow_dispatch:
+  repository_dispatch:
+    types: [naukri_update]
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: naukri-profile-update
+  cancel-in-progress: false
+
+jobs:
+  update-profile:
+    name: Touch Profile Summary
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Install Playwright Firefox browser and OS dependencies
+        run: |
+          playwright install --with-deps firefox
+
+      - name: Run updater test suite (CI on push/PR)
+        if: github.event_name == 'push' || github.event_name == 'pull_request'
+        run: |
+          python test_updater.py
+
+      - name: Execute Naukri Profile Update
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'repository_dispatch'
+        env:
+          NAUKRI_STORAGE_STATE: ${{ secrets.NAUKRI_STORAGE_STATE }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+        run: |
+          python update_naukri.py
+
+      - name: Upload Debug Artifacts on Failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: naukri-debug-artifacts
+          path: |
+            error_screenshot.png
+            error_page.html
+          retention-days: 7
